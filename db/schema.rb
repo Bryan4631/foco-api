@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -61,6 +61,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_000001) do
     t.integer "estimado_minutos"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["area_id", "created_at"], name: "index_tareas_on_area_id_and_created_at"
     t.index ["area_id"], name: "index_tareas_on_area_id"
     t.index ["estado"], name: "index_tareas_on_estado"
     t.index ["fecha_limite"], name: "index_tareas_on_fecha_limite"
