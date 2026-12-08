@@ -65,6 +65,8 @@ flowchart LR
 | GET, PATCH/PUT, DELETE | `/api/v1/bloques/:id` | Ver / editar / eliminar bloque | Sí |
 | GET | `/api/v1/usuarios` | Listar usuarios con su rol | Sí, **solo admin** |
 | PATCH/PUT | `/api/v1/usuarios/:id` | Cambiar el rol de un usuario | Sí, **solo admin** |
+| PATCH | `/api/v1/me/password` | Cambiar la contraseña propia | Sí |
+| GET | `/api/v1/dashboard` | Métricas del panel | Sí |
 | GET | `/up` | Health check | No |
 
 ### Roles y autorización
@@ -157,7 +159,7 @@ Requisitos: **Ruby 3.3** (ver `.ruby-version`), **PostgreSQL** en ejecución, Bu
 git clone https://github.com/Bryan4631/foco-api.git
 cd foco-api
 bundle install
-cp .env.example .env     # edita DB_PASSWORD y JWT_SECRET
+cp .env.example .env     # edita DB_PASSWORD, JWT_SECRET y SEED_*_PASSWORD
 bin/rails db:create db:migrate db:seed
 ```
 
@@ -173,7 +175,7 @@ Comprobación rápida:
 curl http://localhost:3000/up
 curl -X POST http://localhost:3000/api/v1/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"demo@foco.cl","password":"demo12345"}'
+  -d '{"email":"demo@foco.cl","password":"TU_CONTRASEÑA"}'
 ```
 
 ## 9. Variables de entorno
@@ -219,9 +221,30 @@ bundle exec rubocop
 
 ## 12. Credenciales de prueba
 
-| Rol | Correo | Contraseña |
-| --- | --- | --- |
-| Usuario | `demo@foco.cl` | `demo12345` |
-| Administrador | `admin@foco.cl` | `admin12345` |
+Las contraseñas de las cuentas de prueba no se publican en el repositorio.
 
-Se crean con `bin/rails db:seed`, junto con áreas, tareas y bloques de ejemplo.
+## 13. Funcionalidades avanzadas
+
+- **Dashboard con métricas** (`GET /api/v1/dashboard`): totales por estado y área, vencidas, minutos pendientes y porcentaje completado.
+- **Búsqueda y filtrado** (`GET /api/v1/tareas`): `q`, `estado`, `prioridad`, `area_id`, `vencidas`, `page`, `per_page`.
+
+## 14. CI/CD
+
+Jenkins ejecuta: instalación de dependencias, RuboCop, Brakeman y bundler-audit, tests y construcción de la imagen.
+
+## 15. Deploy
+
+Al integrar cambios en la rama `production`, Jenkins despliega el contenedor y ejecuta un health check. Las migraciones corren al arrancar.
+
+## 16. Decisiones técnicas
+
+- Paginación en cabeceras: la respuesta sigue siendo un arreglo y no rompe el contrato con los clientes.
+- Query object y service object en vez de lógica en controladores.
+- Policies propias en vez de Pundit: pocas reglas y fáciles de explicar.
+
+## 17. Documentación técnica
+
+- [Mejora arquitectónica](docs/mejora-arquitectonica.md)
+- [Performance](docs/performance.md)
+- [Seguridad](docs/seguridad.md)
+- [Colección de Postman](docs/postman/foco-performance.postman_collection.json)

@@ -5,8 +5,10 @@ module Api
 
       # GET /api/v1/tareas
       def index
-        tareas = ver_todos? ? Tarea.all : Tarea.joins(:area).where(areas: { user_id: current_user.id })
-        render json: tareas.order(created_at: :desc), status: :ok
+        # Parámetros opcionales: q, estado, prioridad, area_id, vencidas, page, per_page
+        query = TareasQuery.new(tareas_visibles, filter_params)
+        pagination_headers(query)
+        render json: query.call, status: :ok
       end
 
       # GET /api/v1/tareas/:id
@@ -51,6 +53,21 @@ module Api
       end
 
       private
+
+      def tareas_visibles
+        ver_todos? ? Tarea.all : Tarea.joins(:area).where(areas: { user_id: current_user.id })
+      end
+
+      def filter_params
+        params.permit(:q, :estado, :prioridad, :area_id, :vencidas, :page, :per_page)
+      end
+
+      # La respuesta sigue siendo un arreglo; la paginación viaja en las cabeceras.
+      def pagination_headers(query)
+        response.set_header("X-Total-Count", query.total.to_s)
+        response.set_header("X-Total-Pages", query.total_pages.to_s)
+        response.set_header("X-Page", query.page.to_s)
+      end
 
       def set_tarea
         @tarea = Tarea.find(params[:id])

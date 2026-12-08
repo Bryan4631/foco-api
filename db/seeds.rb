@@ -1,13 +1,13 @@
 user = User.find_or_initialize_by(email: "demo@foco.cl")
 user.nombre = "Usuario Demo"
-user.password = "demo12345"
+user.password = ENV.fetch("SEED_USER_PASSWORD")
 user.rol = "usuario"
 user.save!
 
 # Usuario de prueba con rol administrador (Tarea 2: roles y autorización)
 admin = User.find_or_initialize_by(email: "admin@foco.cl")
 admin.nombre = "Administrador Foco"
-admin.password = "admin12345"
+admin.password = ENV.fetch("SEED_ADMIN_PASSWORD")
 admin.rol = "admin"
 admin.save!
 

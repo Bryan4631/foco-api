@@ -1,7 +1,7 @@
 module Api
   module V1
     class AuthController < ApplicationController
-      before_action :authenticate_user!, only: %i[logout me]
+      before_action :authenticate_user!, only: %i[logout me password]
 
       # POST /api/v1/auth/register
       def register
@@ -30,7 +30,24 @@ module Api
         render json: { user: user_json(current_user) }
       end
 
+      # PATCH /api/v1/me/password   body: { password_actual, password_nueva }
+      def password
+        unless current_user.authenticate(params[:password_actual].to_s)
+          return render_password_error(:password_actual, "no es correcta")
+        end
+
+        nueva = params[:password_nueva].to_s
+        return render_password_error(:password_nueva, "debe tener al menos 8 caracteres") if nueva.length < 8
+
+        current_user.update!(password: nueva)
+        head :no_content
+      end
+
       private
+
+      def render_password_error(field, message)
+        render json: { error: "Datos inválidos", errors: { field => [ message ] } }, status: 422
+      end
 
       def register_params
         params.permit(:nombre, :email, :password)
