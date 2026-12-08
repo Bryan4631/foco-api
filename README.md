@@ -192,8 +192,9 @@ curl -X POST http://localhost:3000/api/v1/auth/login \
 | `PORT` | Puerto del servidor | `3000` |
 | `RAILS_MAX_THREADS` | Hilos de Puma | `3` |
 
-En local se cargan desde `.env` (ver `.env.example`). En producción se definen en el entorno del
-despliegue (Jenkins). Ningún secreto está en el repositorio.
+En local se cargan desde `.env` (ver `.env.example`). En producción, Jenkins inyecta `DATABASE_URL` y
+`SECRET_KEY_BASE` desde sus credenciales, y `CORS_ORIGINS` desde el pipeline. `SEED_USER_PASSWORD` y
+`SEED_ADMIN_PASSWORD` solo se usan al ejecutar `db:seed`; el despliegue no ejecuta los seeds. Ningún secreto está en el repositorio.
 
 ## 10. Tests
 
@@ -221,7 +222,12 @@ bundle exec rubocop
 
 ## 12. Credenciales de prueba
 
-Las contraseñas de las cuentas de prueba no se publican en el repositorio.
+| Rol | Correo |
+| --- | --- |
+| Usuario | `demo@foco.cl` |
+| Administrador | `admin@foco.cl` |
+
+Las contraseñas no se publican en el repositorio; se entregan por un canal privado.
 
 ## 13. Funcionalidades avanzadas
 

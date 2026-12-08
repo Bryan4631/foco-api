@@ -16,7 +16,7 @@ end
 ```
 
 ## 3. Solución aplicada
-PR: **[pegar enlace]**
+PR: [#27](https://github.com/Bryan4631/foco-api/pull/27)
 
 ```mermaid
 flowchart LR
