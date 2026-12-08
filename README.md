@@ -236,7 +236,8 @@ Las contraseñas no se publican en el repositorio; se entregan por un canal priv
 
 ## 14. CI/CD
 
-Jenkins ejecuta: instalación de dependencias, RuboCop, Brakeman y bundler-audit, tests y construcción de la imagen.
+- **GitHub Actions** (`.github/workflows/ci.yml`): en cada pull request y en cada push a `main` o `production` instala dependencias y ejecuta RuboCop, Brakeman, bundler-audit, tests y construcción de la imagen.
+- **Jenkins** (`Jenkinsfile`): repite las validaciones y despliega en producción.
 
 ## 15. Deploy
 
