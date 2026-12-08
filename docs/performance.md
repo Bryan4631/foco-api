@@ -18,10 +18,14 @@ Cada petición se ejecutó por separado. Colección: `docs/postman/`.
 
 | Petición | Antes, ronda 1 | Antes, ronda 2 | Después, ronda 1 | Después, ronda 2 |
 | --- | --- | --- | --- | --- |
-| GET /tareas | 316 ms | 263 ms | [completar] | [completar] |
-| GET /tareas?estado=pendiente | 1005 ms | 267 ms | [completar] | [completar] |
+| GET /tareas | 316 ms | 263 ms | 221 ms | 238 ms |
+| GET /tareas?estado=pendiente | 1005 ms | 267 ms | 233 ms | 285 ms |
 
-Tamaño de respuesta antes del cambio, en ambas peticiones: 119,477 KB (según Postman).
+Tamaño de respuesta, en ambas peticiones (según Postman): 119,477 KB antes y 5,434 KB después.
+
+En `GET /tareas`, el tamaño bajó cerca de un **95 %** y el promedio de las dos rondas pasó de
+289,5 ms a 229,5 ms (cerca de un **21 %** menos). El tiempo mejora menos que el tamaño porque incluye
+la red y el procesamiento fijo de cada petición.
 
 Notas:
 - Antes del cambio la API ignoraba el parámetro `estado`: ambas peticiones devolvían lo mismo.
@@ -33,3 +37,8 @@ Capturas: `docs/capturas/`.
 
 ![Antes](capturas/antes.png)
 ![Después](capturas/despues.png)
+
+Otras rondas: [después, ronda 2](capturas/despues-ronda2.png),
+[antes, pendientes](capturas/antes-pendientes.png),
+[después, pendientes](capturas/despues-pendientes.png),
+[después, pendientes, ronda 2](capturas/despues-pendientes-ronda2.png).
